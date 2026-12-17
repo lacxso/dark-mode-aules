@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Modo oscuro para Aules (no oficial)",
+  "version": "1.2",
+  "description": "Modo oscuro para Aules, el Moodle de la Generalitat Valenciana.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Modo oscuro en Aules"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://aules.edu.gva.es/*"
+      ],
+      "css": [
+        "oscuro.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "aules-oscuro@local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "16": "icono16.png",
+    "48": "icono48.png",
+    "128": "icono128.png"
+  }
+}

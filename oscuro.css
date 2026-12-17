@@ -1,0 +1,32 @@
+@media screen {
+  html[data-aules-oscuro] {
+    background-color: #fff;
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+
+  /* Fotos, vídeos e imágenes de curso conservan sus colores */
+  html[data-aules-oscuro] :is(
+    img:not(.icon, .activityicon, .texrender),
+    video,
+    iframe:is([src*="youtube"], [src*="vimeo"]),
+    .card-img, .card-img-top, .courseimage[style*="background-image"]
+  ) {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* No invertir dos veces lo que hay dentro de una imagen de curso */
+  html[data-aules-oscuro] :is(.card-img, .card-img-top, .courseimage[style*="background-image"]) img {
+    filter: none;
+  }
+
+  /* Logos: se invierten con la página, así el fondo blanco se funde
+     con el oscuro y las letras negras pasan a verse claras */
+  html[data-aules-oscuro] :is(nav, header, footer, .navbar, #page-footer, [class*="logo" i], [id*="logo" i]):not(body) img:not(.userpicture),
+  html[data-aules-oscuro] img:is([src*="logo" i], [alt*="logo" i], [class*="logo" i], [id*="logo" i], [alt*="generalitat" i], [alt*="conselleria" i], [alt*="aules" i]):not(.userpicture) {
+    filter: none !important;
+  }
+
+  html[data-aules-oscuro] :fullscreen {
+    filter: none !important;
+  }
+}

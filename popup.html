@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; width: 240px; padding: 16px; background: #171b26; color: #e8eaf2; font: 14px system-ui, sans-serif; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; cursor: pointer; }
+  input { appearance: none; flex: none; width: 42px; height: 24px; margin: 0; border-radius: 12px; background: #4a5068; position: relative; cursor: pointer; }
+  input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  input:checked { background: #c98a1b; }
+  input:checked::after { left: 21px; }
+  input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+</style>
+<label>Modo oscuro en Aules <input type="checkbox" id="activo"></label>
+<script src="popup.js"></script>
+</html>
